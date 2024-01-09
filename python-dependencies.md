@@ -12,3 +12,5 @@
 ### Dependabot quirks
 
 As dependabot has very limited configurability, filenames matter and we cannot make it work well if they do not match.
+
+If you have a pair of `requirements.in` and `requirements.txt` in a folder, dependabot always rewrite the `.txt` file as being the lock for the `.in` file. This means that if we use the txt as a constraint and we also have some extras, the lock file will not be correct. Dependabot will attempt to mess the file.
