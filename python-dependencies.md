@@ -3,11 +3,11 @@
 
 ### Recommended filenames:
 
-* `.config/runtime-requirements.txt` - runtime deps
-* `.config/test-requirements.txt` - test requirements
-* `.config/docs-requirements.txt` - docs requirements
-* `.config/lock-requirements.txt` - locked (pinned) runtime requirements for projects having `lock` extra.
-* `.config/requirements.txt` - unified testing constraint file to use as `PIP_CONSTRAINTS`. Is named like this for dependabot compatibility. It also pins all extras.
+* `.config/requirements.in` - runtime deps
+* `.config/requirements-test.in` - test requirements
+* `.config/requirements-docs.in` - docs requirements
+* `.config/requirements-lock.txt` - locked (pinned) runtime requirements for projects having `lock` extra.
+* `.config/constraints.txt` - unified testing constraint file to use as `PIP_CONSTRAINTS`. Is named like this for Dependabot compatibility. It also pins all extras.
 
 ### Dependabot quirks
 
