@@ -46,6 +46,8 @@ commands =
 env_dir = {toxworkdir}/lint
 ```
 
+To upgrade dependencies, execute `tox -e deps` in the local project.
+
 ### Dependabot quirks
 
 As Dependabot has very limited configurability, filenames matter and we can only make it work well if they match.
