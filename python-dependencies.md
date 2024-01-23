@@ -9,6 +9,43 @@
 * `.config/requirements-lock.txt` - locked (pinned) runtime requirements for projects having `lock` extra.
 * `.config/constraints.txt` - unified testing constraint file to use as `PIP_CONSTRAINTS`. Is named like this for Dependabot compatibility. It also pins all extras.
 
+### Upgrading dependencies
+
+To upgrade dependencies, it's recommended to use `pip-tools` as part of the `pre-commit` hook and invoke manually via a tox profile named `deps`.
+
+Example `.pre-commit-config.yaml`
+```
+- repo: https://github.com/jazzband/pip-tools
+    rev: 7.3.0
+    hooks:
+      - id: pip-compile
+        name: deps
+        alias: deps
+        stages: [manual]
+        entry: pip-compile .config/requirements.in --upgrade --all-extras --no-annotate --strip-extras --output-file=.config/constraints.txt pyproject.toml
+        files: ^.config\/.*requirements.*$
+        language_version: "3.10" # minimal we support officially
+```
+
+Example `tox.ini`
+```
+[testenv:deps]
+description = Bump all dependencies
+base_python = python3.10
+skip_install = true
+deps =
+    {[testenv:lint]deps}
+extras =
+set_env =
+    PIP_CONSTRAINT = /dev/null
+commands_pre =
+commands =
+    -pre-commit run --all-files --show-diff-on-failure --hook-stage manual deps
+    -pre-commit autoupdate
+    git diff --exit-code
+env_dir = {toxworkdir}/lint
+```
+
 ### Dependabot quirks
 
 As Dependabot has very limited configurability, filenames matter and we can only make it work well if they match.
