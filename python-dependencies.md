@@ -48,6 +48,29 @@ env_dir = {toxworkdir}/lint
 
 To upgrade dependencies, execute `tox -e deps` in the local project.
 
+### Dependabot Github configuration
+
+To minimise the amount of PRs Dependabot would create, it is recommended to group all dependencies updates together. This can be accomplish with the following config file:
+
+Example `.github/dependabot.yml`
+```
+---
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /.config/
+    schedule:
+      day: sunday
+      interval: weekly
+    labels:
+      - dependabot-deps-updates
+      - skip-changelog
+    groups:
+      dependencies:
+        patterns:
+          - "*"
+```
+
 ### Dependabot quirks
 
 As Dependabot has very limited configurability, filenames matter and we can only make it work well if they match.
